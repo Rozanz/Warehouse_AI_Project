@@ -21,5 +21,12 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["local-ai"]
+    volumes:
+      - ollama_models:/root/.ollama
+    restart: unless-stopped
 volumes:
+  ollama_models:
   warehouse_data:

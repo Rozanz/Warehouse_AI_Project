@@ -11,3 +11,15 @@ Open Overview first. Customer assistant displays plain-language responses and cu
 Suggested walkthrough: Reset → Customer assistant → status of ORD-99182 → cancellation → Warehouse attempt fulfillment (blocked) → Support desk approve → Customer assistant status (cancelled) → Warehouse attempt ORD-4092 (blocked) → Autoscaling 50/500/50 → Observability trace filter and export. No AI integration in v2 yet.
 
 Validation: original ten backend tests passed; JavaScript syntax checked; HTTP smoke test verified page serving, cancellation, fulfillment guard, approval, scaling and reset. Browser interactions still require manual verification.
+
+## Final validation and container options
+
+CI: [GitHub Actions](https://github.com/Rozanz/Warehouse_AI_Project/actions/workflows/ci.yml).
+Run `python -m unittest discover -v` and `python benchmark.py --ai` with a running Ollama model.
+The default Compose configuration can still use host Ollama with OLLAMA_URL=http://host.docker.internal:11434.
+For containerized Ollama set OLLAMA_URL=http://ollama:11434 and WAREHOUSE_AI=1 in .env, then run:
+```sh
+docker compose --profile local-ai up -d --build
+docker compose exec ollama ollama pull qwen2.5:7b
+```
+The model service is private to the Compose network; model weights persist in a named volume.

@@ -1,0 +1,27 @@
+test_ambiguous (test_engine.Tests.test_ambiguous) ... ok
+test_cancel (test_engine.Tests.test_cancel) ... ok
+test_injection (test_engine.Tests.test_injection) ... ok
+test_invalid (test_engine.Tests.test_invalid) ... ok
+test_ownership (test_engine.Tests.test_ownership) ... ok
+test_payment (test_engine.Tests.test_payment) ... ok
+test_reject (test_engine.Tests.test_reject) ... ok
+test_scale (test_engine.Tests.test_scale) ... ok
+test_status (test_engine.Tests.test_status) ... ok
+test_timeout (test_engine.Tests.test_timeout) ... ok
+test_approval_timing (test_release.ReleaseTests.test_approval_timing) ... ok
+test_boolean_approval (test_release.ReleaseTests.test_boolean_approval) ... ok
+test_conditional_guard (test_release.ReleaseTests.test_conditional_guard) ... ok
+test_indirect_cancellation (test_release.ReleaseTests.test_indirect_cancellation) ... ok
+test_model_failure (test_release.ReleaseTests.test_model_failure) ... ok
+test_no_sensitive_downgrade (test_release.ReleaseTests.test_no_sensitive_downgrade) ... ok
+test_privacy_and_followup (test_release.ReleaseTests.test_privacy_and_followup) ... ok
+test_retrieval (test_release.ReleaseTests.test_retrieval) ... ok
+test_shipped_cancel (test_release.ReleaseTests.test_shipped_cancel) ... ok
+test_tool_filter (test_release.ReleaseTests.test_tool_filter) ... ok
+test_tool_logging (test_release.ReleaseTests.test_tool_logging) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.566s
+
+OK
+Isolated SQLite reservation workload: {'requests': 500, 'workers': 10, 'completed': 500, 'ms': 109.99, 'reserved': 12, 'out_of_stock': 488, 'remaining': 0, 'oversold': 0, 'p95_ms': 5.0}
