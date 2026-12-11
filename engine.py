@@ -6,6 +6,10 @@ from concurrent.futures import ThreadPoolExecutor
 DB=Path(os.getenv('WAREHOUSE_DB',str(Path(__file__).with_name('warehouse.db'))))
 SCALE_LOCK=threading.Lock()
 LOCK=threading.RLock()
+TOOLS = ('order','inventory','payment','tickets')
+def approved_tools(value):
+    return list(dict.fromkeys(x for x in value if isinstance(x,str) and x in TOOLS)) if isinstance(value,list) else []
+
 @contextmanager
 def conn():
     c=sqlite3.connect(DB,timeout=20); c.row_factory=sqlite3.Row
@@ -42,6 +46,7 @@ def request(owner,order,message,timeout=False):
         from orchestrator import analyze
         result=analyze(message,o)
         predicted=result['intent']
+        log(t,'Read-only tools',','.join(approved_tools(result.get('tools',[]))) or 'none')
         # Explicit sensitive or conditional requests cannot be downgraded by AI.
         if result['model_status'] != 'ok' or intent=='REVIEW' and (len(sensitive)>1 or re.search(r'\b(if|otherwise)\b',m)):
             intent='REVIEW'

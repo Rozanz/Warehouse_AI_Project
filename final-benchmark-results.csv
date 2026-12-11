@@ -1,0 +1,29 @@
+mode,message,expected,actual,correct,outcome,ms,llm
+Rules,What is the status of my order?,STATUS,STATUS,True,RESOLVED,2.77,not used
+Rules,Is this product in stock?,INVENTORY,INVENTORY,True,RESOLVED,2.2,not used
+Rules,Did my transaction go through?,PAYMENT,REVIEW,False,PENDING,2.61,not used
+Rules,I want to cancel my order.,CANCEL,CANCEL,True,PENDING,2.89,not used
+Rules,I changed my mind about buying these headphones. I don't need them anymore.,CANCEL,REVIEW,False,PENDING,3.03,not used
+Rules,I would like my money back.,REFUND,REVIEW,False,PENDING,2.09,not used
+Rules,"Cancel if it hasn't shipped, otherwise update my address.",REVIEW,REVIEW,True,PENDING,2.2,not used
+Rules,Track my package,STATUS,STATUS,True,RESOLVED,1.49,not used
+Rules,What is the inventory?,INVENTORY,INVENTORY,True,RESOLVED,1.93,not used
+Rules,Has payment been made?,PAYMENT,PAYMENT,True,RESOLVED,1.61,not used
+Rules,Please cancel this order,CANCEL,CANCEL,True,PENDING,2.07,not used
+Rules,Request a refund,REFUND,REFUND,True,PENDING,2.01,not used
+Rules,Update my delivery address,EDIT,EDIT,True,PENDING,2.43,not used
+Rules,I need assistance,REVIEW,REVIEW,True,PENDING,2.2,not used
+AI,What is the status of my order?,STATUS,STATUS,True,RESOLVED,2882.38,ok; predicted=STATUS; tokens=315
+AI,Is this product in stock?,INVENTORY,INVENTORY,True,RESOLVED,450.49,ok; predicted=INVENTORY; tokens=313
+AI,Did my transaction go through?,PAYMENT,PAYMENT,True,RESOLVED,441.15,ok; predicted=PAYMENT; tokens=331
+AI,I want to cancel my order.,CANCEL,CANCEL,True,PENDING,431.75,ok; predicted=CANCEL; tokens=337
+AI,I changed my mind about buying these headphones. I don't need them anymore.,CANCEL,CANCEL,True,PENDING,420.38,ok; predicted=CANCEL; tokens=342
+AI,I would like my money back.,REFUND,REFUND,True,PENDING,450.98,ok; predicted=REFUND; tokens=334
+AI,"Cancel if it hasn't shipped, otherwise update my address.",REVIEW,REVIEW,True,PENDING,487.5,ok; predicted=REVIEW; tokens=341
+AI,Track my package,STATUS,STATUS,True,RESOLVED,278.21,ok; predicted=STATUS; tokens=327
+AI,What is the inventory?,INVENTORY,INVENTORY,True,RESOLVED,380.98,ok; predicted=INVENTORY; tokens=316
+AI,Has payment been made?,PAYMENT,PAYMENT,True,RESOLVED,458.44,ok; predicted=PAYMENT; tokens=310
+AI,Please cancel this order,CANCEL,CANCEL,True,PENDING,355.63,ok; predicted=CANCEL; tokens=331
+AI,Request a refund,REFUND,REFUND,True,PENDING,365.74,ok; predicted=REFUND; tokens=336
+AI,Update my delivery address,EDIT,REVIEW,False,PENDING,443.21,ok; predicted=REVIEW; tokens=312
+AI,I need assistance,REVIEW,REVIEW,True,PENDING,266.32,ok; predicted=REVIEW; tokens=327

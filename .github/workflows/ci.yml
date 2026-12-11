@@ -1,0 +1,30 @@
+name: Warehouse CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      WAREHOUSE_AI: "0"
+      WAREHOUSE_DEMO_PASSWORD: ci-only-not-a-secret
+      WAREHOUSE_PUBLIC_ORIGIN: https://localhost
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt ruff pip-audit
+      - run: python -m unittest discover -v
+      - run: ruff check --select E9,F63,F7,F82 .
+      - run: pip-audit
+      - run: docker compose --profile local-ai config --quiet
+      - run: docker compose build warehouse
+      - run: |
+          docker compose up -d warehouse
+          trap 'docker compose logs; docker compose down' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18080/health; then exit 0; fi
+            sleep 2
+          done
+          exit 1

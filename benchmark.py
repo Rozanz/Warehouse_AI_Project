@@ -3,6 +3,7 @@ import argparse,csv,os,tempfile,time,re,json
 from pathlib import Path
 import engine as e
 CASES=[('What is the status of my order?','STATUS'),('Is this product in stock?','INVENTORY'),('Did my transaction go through?','PAYMENT'),('I want to cancel my order.','CANCEL'),("I changed my mind about buying these headphones. I don't need them anymore.",'CANCEL'),('I would like my money back.','REFUND'),("Cancel if it hasn't shipped, otherwise update my address.",'REVIEW')]
+CASES += [('Track my package','STATUS'),('What is the inventory?','INVENTORY'),('Has payment been made?','PAYMENT'),('Please cancel this order','CANCEL'),('Request a refund','REFUND'),('Update my delivery address','EDIT'),('I need assistance','REVIEW')]
 def main():
     p=argparse.ArgumentParser();p.add_argument('--ai',action='store_true');a=p.parse_args();out=[]
     with tempfile.TemporaryDirectory() as tmp:
